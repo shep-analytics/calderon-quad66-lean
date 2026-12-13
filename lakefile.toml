@@ -1,0 +1,24 @@
+name = "calderon_quad66_lean"
+version = "1.0.0"
+keywords = ["math", "number-theory"]
+defaultTargets = ["CalderonProof"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "625d8914199bc567cca9b91f90e8e5afafa5ae51"   # tag v4.36.0-rc1, the exact commit the proof was checked with
+
+[[lean_lib]]
+name = "CalderonProof"
+srcDir = "."
+roots = ["Proof", "StatementCheck"]
+
+[[lean_lib]]
+name = "CalderonStatementOnly"
+srcDir = "."
+roots = ["Statement"]
